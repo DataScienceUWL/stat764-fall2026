@@ -449,8 +449,8 @@ td.best::after { content: " ★"; }
       <li class="done"><b>Meetings 7–8</b>Making models behave</li>
       <li class="done"><b>Meetings 9–14</b>Decisions, not scores</li>
       <li class="done"><b>Meetings 15–20</b>Flexible models, and reading them</li>
-      <li class="now" aria-current="step"><b>Meetings 21–25 · now</b>Structure without an answer key</li>
-      <li><b>Meetings 26–28</b>Where models fail</li>
+      <li class="now" aria-current="step"><b>Meetings 21–24 · now</b>Structure without an answer key</li>
+      <li><b>Meetings 25–27</b>Where models fail</li>
     </ol>
   </div>
   <div class="trip">
@@ -1040,10 +1040,12 @@ td.best::after { content: " ★"; }
   <div class="box"><strong>Three checks for any clustering</strong>, each scored by the ARI against the original:
   <ul>
     <li><strong>Another start:</strong> fit the same model again from a different random start (<code>n_init=1</code>,
-    a new <code>random_state</code>). Real groups come back from any start.</li>
+    a new <code>random_state</code>). Real groups usually come back; when one start disagrees, the search landed
+    somewhere else, which is why <code>n_init</code> keeps the best of several starts.</li>
     <li><strong>Another sample:</strong> draw 2,954 counties with replacement (some twice, some not at all), fit on
-    those, then predict all the counties and compare. Real groups do not depend on which counties you happened to
-    have.</li>
+    those, then predict all the counties and compare. Real groups come back whenever the search finds them, so the
+    agreements sit near 1 or fall into clean clumps; agreements smeared in between say there is no fixed answer to
+    find.</li>
     <li><strong>Another method:</strong> k-means, or the tree, at the same k. Real groups do not depend on
     one method’s idea of a group.</li>
   </ul>
